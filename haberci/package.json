@@ -1,0 +1,19 @@
+{
+  "name": "yerin-nabzi-haberci",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "test:ci": "jest --maxWorkers 2",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --cache ."
+  },
+  "author": "Berat Dere",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "bu-normal-mi-panel": "*",
+    "nodemailer": "^11.1.0",
+    "yerin-nabzi-datasource": "*",
+    "yerin-nabzi-shared": "*"
+  }
+}

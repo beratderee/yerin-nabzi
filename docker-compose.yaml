@@ -1,0 +1,51 @@
+name: yerin-nabzi
+
+# Build the plugins and the mail service first: npm run build
+services:
+  grafana:
+    extends:
+      file: beratdere-yerinnabzi-panel/.config/docker-compose-base.yaml
+      service: grafana
+    container_name: yerin-nabzi
+    # Only this computer can open the pages, because people have accounts here.
+    ports: !override
+      - 127.0.0.1:3000:3000
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./provisioning:/etc/grafana/provisioning
+      - ./beratdere-yerinnabzi-datasource/dist:/var/lib/grafana/plugins/beratdere-yerinnabzi-datasource
+      - ./beratdere-isikharitasi-panel/dist:/var/lib/grafana/plugins/beratdere-isikharitasi-panel
+      - ./beratdere-hazirmiyim-panel/dist:/var/lib/grafana/plugins/beratdere-hazirmiyim-panel
+      - ./beratdere-bunormalmi-panel/dist:/var/lib/grafana/plugins/beratdere-bunormalmi-panel
+      - ./beratdere-banahaberver-panel/dist:/var/lib/grafana/plugins/beratdere-banahaberver-panel
+    environment:
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: beratdere-yerinnabzi-panel,beratdere-yerinnabzi-datasource,beratdere-isikharitasi-panel,beratdere-hazirmiyim-panel,beratdere-bunormalmi-panel,beratdere-banahaberver-panel
+      GF_USERS_ALLOW_SIGN_UP: true
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/dashboard.json
+
+  # Watches EMSC and writes the mails. It has no port of its own: only Grafana can reach it.
+  haberci:
+    image: node:24-alpine
+    container_name: yerin-nabzi-haberci
+    command: node /app/index.js
+    init: true
+    restart: unless-stopped
+    volumes:
+      - ./haberci/dist:/app:ro
+      - haberci-data:/data
+    environment:
+      SMTP_URL: ${SMTP_URL:-smtp://posta:1025}
+      MAIL_FROM: ${MAIL_FROM:-Yerin Nabzı <haberci@yerin-nabzi.test>}
+      INBOX_URL: ${INBOX_URL-http://localhost:8025}
+
+  # A practice inbox. It keeps every mail and passes none on.
+  posta:
+    image: axllent/mailpit:v1.29
+    container_name: yerin-nabzi-posta
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8025:8025
+
+volumes:
+  grafana-data:
+  haberci-data:

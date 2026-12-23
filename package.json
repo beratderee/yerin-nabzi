@@ -1,0 +1,24 @@
+{
+  "name": "yerin-nabzi",
+  "private": true,
+  "version": "1.0.0",
+  "author": "Berat Dere",
+  "workspaces": [
+    "shared",
+    "beratdere-yerinnabzi-panel",
+    "beratdere-yerinnabzi-datasource",
+    "beratdere-isikharitasi-panel",
+    "beratdere-hazirmiyim-panel",
+    "beratdere-bunormalmi-panel",
+    "beratdere-banahaberver-panel",
+    "haberci"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test:ci --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "start": "docker compose up -d --build",
+    "stop": "docker compose down"
+  }
+}

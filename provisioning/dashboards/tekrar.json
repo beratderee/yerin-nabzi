@@ -1,0 +1,193 @@
+{
+  "title": "Yerin Nabzı (tekrar)",
+  "uid": "yerin-nabzi-tekrar",
+  "editable": true,
+  "schemaVersion": 41,
+  "tags": [
+    "deprem"
+  ],
+  "timezone": "Europe/Istanbul",
+  "time": {
+    "from": "now-9d/d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "",
+      "transparent": true,
+      "type": "beratdere-yerinnabzi-panel",
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "beratdere-yerinnabzi-datasource",
+        "uid": "emsc-depremleri"
+      },
+      "options": {
+        "place": "campus",
+        "days": 10,
+        "showMascot": true,
+        "seriousFrom": 5,
+        "developer": "Berat Dere",
+        "term": "Güz 2026",
+        "note": "Veri: EMSC (CC BY 4.0). Resmi uyarı değildir."
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "beratdere-yerinnabzi-datasource",
+            "uid": "emsc-depremleri"
+          },
+          "mode": "replay",
+          "area": "turkey",
+          "minMagnitude": 3,
+          "replaySeconds": 30,
+          "withHistory": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "",
+      "transparent": true,
+      "type": "beratdere-isikharitasi-panel",
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 18
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ],
+      "options": {
+        "place": "campus",
+        "seriousFrom": 5,
+        "developer": "Berat Dere",
+        "term": "Güz 2026",
+        "note": "Veri: EMSC (CC BY 4.0). Resmi uyarı değildir."
+      }
+    },
+    {
+      "id": 4,
+      "title": "",
+      "transparent": true,
+      "type": "beratdere-bunormalmi-panel",
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 36
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ],
+      "options": {
+        "radiusKm": 100,
+        "seriousFrom": 5,
+        "developer": "Berat Dere",
+        "term": "Güz 2026"
+      }
+    },
+    {
+      "id": 3,
+      "title": "",
+      "transparent": true,
+      "type": "beratdere-hazirmiyim-panel",
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 54
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ],
+      "options": {
+        "seriousFrom": 5,
+        "developer": "Berat Dere",
+        "term": "Güz 2026"
+      }
+    },
+    {
+      "id": 5,
+      "title": "",
+      "transparent": true,
+      "type": "beratdere-banahaberver-panel",
+      "gridPos": {
+        "h": 16,
+        "w": 24,
+        "x": 0,
+        "y": 72
+      },
+      "options": {
+        "developer": "Berat Dere",
+        "term": "Güz 2026"
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Canlı",
+      "type": "link",
+      "url": "/d/yerin-nabzi",
+      "icon": "dashboard",
+      "targetBlank": false,
+      "keepTime": false,
+      "includeVars": false,
+      "tags": [],
+      "asDropdown": false,
+      "tooltip": ""
+    },
+    {
+      "title": "Örnek veri",
+      "type": "link",
+      "url": "/d/yerin-nabzi-ornek",
+      "icon": "dashboard",
+      "targetBlank": false,
+      "keepTime": false,
+      "includeVars": false,
+      "tags": [],
+      "asDropdown": false,
+      "tooltip": ""
+    }
+  ]
+}

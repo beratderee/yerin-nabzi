@@ -1,0 +1,16 @@
+export const COLORS = {
+  sky: '#FFA561',
+  skyMiddle: '#FF8762',
+  skyLow: '#EE6270',
+  sun: '#FFE7A6',
+  farHill: '#A83A6B',
+  nearHill: '#6A2360',
+  bridge: '#3B1450',
+  water: '#241042',
+  shore: '#0E0620',
+  ink: '#2A0F3A',
+  paper: '#FFF3D6',
+  today: '#FFB36B',
+  tea: '#E2502F',
+  waves: ['#8E4C9C', '#A9569F', '#C66199', '#DB6E90'],
+};

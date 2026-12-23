@@ -3,6 +3,8 @@
 Türkiye ve çevresindeki depremleri canlı alıp Boğaz manzarasında gösteren Grafana projesi.
 MIS 233 Advanced Web Development final projesi. **Geliştiren: Berat Dere, Güz 2026**
 
+**Tanıtım videosu:** [YouTube'da izle](https://youtu.be/ZGM9pKFVjGE) (1 dk 44 sn)
+
 ![Yerin Nabzı paneli Grafana'da: güneşin içinde son depremin büyüklüğü, Boğaz'ın sularında son 10 günün depremleri](docs/yerin-nabzi.jpg)
 
 | Işık Haritası | Bu normal mi? |
@@ -83,6 +85,7 @@ flowchart LR
 | Test | `npm test` |
 | Documentation, good code | README'ler ve kaynak kod |
 | GitHub | Bu depo |
+| YouTube | [Tanıtım videosu](https://youtu.be/ZGM9pKFVjGE) |
 
 ## Bilinmesi gerekenler
 
